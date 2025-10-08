@@ -9,27 +9,27 @@
 
 ### 1. Склонировать репозиторий
 ```bash
-git clone https://github.com/avdarya/grpc_qa_guru.git
-cd grpc_qa_guru
+    git clone https://github.com/avdarya/grpc_qa_guru.git
+    cd grpc_qa_guru
 ```
 
 ### 2. Установить зависимости с помощью Poetry
 ```bash
-poetry install
+  poetry install
 ```
 
 ### 3. Активировать виртуальное окружение
 ```bash
 # Рекомендуемый способ
-poetry env activate
+  poetry env activate
 
 # Альтернативно (если установлен плагин poetry-plugin-shell)
-# poetry shell
+  # poetry shell
 ```
 
 ### 4. Запустить сервер
 ```bash
-poetry run python app/main.py
+  poetry run python app/main.py
 ```
 
 По умолчанию сервер слушает порт **50051**.
@@ -38,45 +38,45 @@ poetry run python app/main.py
 
 ## 🧪 Тестирование с помощью grpcurl
 
-Для тестирования gRPC-методов используйте утилиту [grpcurl](https://github.com/fullstorydev/grpcurl).
+Для тестирования gRPC-методов можно использовать утилиту [grpcurl](https://github.com/fullstorydev/grpcurl).
 
 ### Список сервисов
 ```bash
-grpcurl -plaintext localhost:50051 list
+  grpcurl -plaintext localhost:50051 list
 ```
 
 ### Методы конкретного сервиса
 ```bash
-grpcurl -plaintext localhost:50051 list PhotoCatalogService
+  grpcurl -plaintext localhost:50051 list PhotoCatalogService
 ```
 
 ### Добавить фото
 ```bash
-grpcurl -plaintext \
-  -d '{"description": "test photo", "content": "image_data"}' \
-  localhost:50051 PhotoCatalogService.AddPhoto
+    grpcurl -plaintext \
+      -d '{"description": "test photo", "content": "image_data"}' \
+      localhost:50051 PhotoCatalogService.AddPhoto
 ```
 
 ### Получить фото по ID
 ```bash
-grpcurl -plaintext \
-  -d '{"id": "fe604b6b-f446-4e72-a5f0-ae9248fb0e25"}' \
-  localhost:50051 PhotoCatalogService.Photo
+    grpcurl -plaintext \
+      -d '{"id": "fe604b6b-f446-4e72-a5f0-ae9248fb0e25"}' \
+      localhost:50051 PhotoCatalogService.Photo
 ```
 
 ### Получить случайные фото
 ```bash
-grpcurl -plaintext \
-  -d '{"count": 10}' \
-  localhost:50051 PhotoCatalogService.RandomPhoto
+    grpcurl -plaintext \
+      -d '{"count": 10}' \
+      localhost:50051 PhotoCatalogService.RandomPhoto
 ```
 
 ### Загрузить несколько фото (стриминг)
 ```bash
-grpcurl -plaintext -d @ localhost:50051 PhotoCatalogService.UploadPhotos <<EOM
-{"description": "photo1", "content": "img1"}
-{"description": "photo2", "content": "img2"}
-EOM
+    grpcurl -plaintext -d @ localhost:50051 PhotoCatalogService.UploadPhotos <<EOM
+    {"description": "photo1", "content": "img1"}
+    {"description": "photo2", "content": "img2"}
+    EOM
 ```
 
 ---
